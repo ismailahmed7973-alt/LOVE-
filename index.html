@@ -1,0 +1,125 @@
+Current copy: I SoftwareFolderView 11/14/2024 10:33:22 AM
+Current version: 8.0.0
+Old version: v.0
+CHOYA\<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love For Kasfiya 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Falling Text */
+.text {
+  position: absolute;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100px); opacity: 0; }
+  100% { transform: translateY(100vh); opacity: 1; }
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before { top: -10px; left: 0; }
+.heart::after { left: -10px; top: 0; }
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+
+/* Center Text */
+.center {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  font-size: 40px;
+  color: white;
+  text-shadow: 0 0 20px #fff, 0 0 40px #ff4da6;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="center">I Love You Kasfiya 💖</div>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Falling Text
+function createText() {
+  const text = document.createElement("div");
+  text.classList.add("text");
+  text.innerHTML = "I Love You Kasfiya ❤️";
+
+  text.style.left = Math.random() * 100 + "vw";
+  text.style.fontSize = (20 + Math.random() * 25) + "px";
+  text.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+  document.body.appendChild(text);
+
+  setTimeout(() => {
+    text.remove();
+  }, 8000);
+}
+
+setInterval(createText, 300);
+
+
+// Floating Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
+--------------------------
